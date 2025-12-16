@@ -1,5 +1,5 @@
 <script>
-  export let customer;
+  let { customer } = $props();
 </script>
 
 <tr>
