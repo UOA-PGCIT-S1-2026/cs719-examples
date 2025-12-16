@@ -1,17 +1,16 @@
 <script>
-  // Import the store(s) we're using.
-  import { counterStore } from "$lib/js/basic-stores.js";
+  // Import the counter reactive value.
+  import { counter } from "$lib/js/counter.svelte.js";
 </script>
 
 <div>
-  <!-- Once we have access to a store we can use it very similarly to any other kind of variable,
-        except that we will prepend it with "$". This is "syntactic sugar" added by Svelte which
-        allows us to avoid having to manually call the stores' subscribe(), get(), and set() functions. -->
-  <button on:click={() => $counterStore--}>⬅️</button>
+  <!-- We can modify properties of reactive values we import -->
+  <button onclick={() => counter.value--}>⬅️</button>
 
-  <span>{$counterStore}</span>
+  <!-- We can display properties of reactive values we import -->
+  <span>{counter.value}</span>
 
-  <button on:click={() => $counterStore++}>➡️</button>
+  <button onclick={() => counter.value++}>➡️</button>
 </div>
 
 <style>

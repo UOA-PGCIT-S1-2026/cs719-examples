@@ -1,8 +1,8 @@
 <script>
   import FavouriteThingsList from "$lib/components/FavouriteThingsList.svelte";
-  import { addThing } from "$lib/js/favourite-things-store";
+  import { addThing } from "$lib/js/favourite-things.svelte.js";
 
-  let newDescription = "";
+  let newDescription = $state("");
 
   function handleAddFavouriteThing() {
     if (newDescription === "") return;
@@ -12,8 +12,10 @@
 </script>
 
 <h1>My Favourite Things</h1>
-<p>This page shows of a more "complete" example, showing how we can build a "favourite things" app, backed
-by a Svelte store.</p>
+<p>
+  This page shows of a more "complete" example, showing how we can build a "favourite things" app,
+  backed by a reactive array in a separate file, sharing state between multiple components.
+</p>
 
 <div class="container">
   <div>
@@ -23,7 +25,7 @@ by a Svelte store.</p>
   <div>
     <h2>New thing</h2>
     <input type="text" bind:value={newDescription} />
-    <button on:click={handleAddFavouriteThing}>Add</button>
+    <button onclick={handleAddFavouriteThing}>Add</button>
   </div>
 </div>
 

@@ -1,5 +1,5 @@
 <script>
-  import { favouriteThingsStore, editThing, removeThing } from "$lib/js/favourite-things-store";
+  import { getFavouriteThings, editThing, removeThing } from "$lib/js/favourite-things.svelte.js";
 
   let currentlyEditingThing = null;
   let currentlyEditingDescription = null;
@@ -20,7 +20,7 @@
 </script>
 
 <ul>
-  {#each $favouriteThingsStore as thing (thing.id)}
+  {#each getFavouriteThings() as thing (thing.id)}
     <li class:editing={currentlyEditingThing === thing}>
       {thing.description}
       <button on:click={() => handleEditStart(thing)}>Edit</button>

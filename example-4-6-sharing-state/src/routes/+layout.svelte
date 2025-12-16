@@ -1,9 +1,9 @@
 <script>
   import "$lib/css/app.css";
+  import { page } from "$app/state";
 
-  // This is a special Svelte store which provides info about the current page.
-  import { page } from "$app/stores";
-  $: path = $page.url.pathname;
+  let { children } = $props();
+  let path = $derived(page.url.pathname);
 </script>
 
 <!-- This navbar will be rendered on all pages. -->
@@ -21,9 +21,7 @@
 </nav>
 
 <div class="container">
-  <!-- The contents of whichever page we're rendering will be placed here.
-		If that page has its own +layout.svelte defined, that page's layout will be rendered too. -->
-  <slot />
+  {@render children()}
 </div>
 
 <!-- BONUS: The styles below show off Nested CSS - a relatively new and cool feature (to vanilla CSS, not
