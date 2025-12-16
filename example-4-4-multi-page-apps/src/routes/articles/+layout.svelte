@@ -1,6 +1,8 @@
 <script>
   import { articles } from "$lib/js/articles.js";
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
+
+  let { children } = $props();
 </script>
 
 <svelte:head>
@@ -13,8 +15,8 @@
   <nav>
     <header>Available articles</header>
     <ul>
-      {#each articles as article}
-        <li class:active={$page.url.pathname === `/articles/${article.id}`}>
+      {#each articles as article (article.id)}
+        <li class:active={page.url.pathname === `/articles/${article.id}`}>
           <a href={`/articles/${article.id}`}>{article.title}</a>
         </li>
       {/each}
@@ -22,7 +24,7 @@
   </nav>
   <div>
     <!-- Individual article view goes here. -->
-    <slot />
+    {@render children()}
   </div>
 </div>
 

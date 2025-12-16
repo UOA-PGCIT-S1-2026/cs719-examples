@@ -27,4 +27,4 @@
 <p>My name is Andrew, and I like Pokemon!</p>
 
 <!-- When we click this button, we'll go home -->
-<button on:click={goHome}>Go home!</button>
+<button onclick={goHome}>Go home!</button>

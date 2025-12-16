@@ -1,17 +1,22 @@
 <script>
   import "$lib/css/app.css";
 
-  // This is a special Svelte store which provides info about the current page.
-  import { page } from "$app/stores";
-  $: path = $page.url.pathname;
+  // This is a special SvelteKit object which provides info about the current page.
+  import { page } from "$app/state";
+
+  let path = $derived(page.url.pathname);
+
+  // The special "children" prop contains whatever page is being rendered inside this layout.
+  let { children } = $props();
 
   /**
-   * Whenever the page store changes, we will log the pathname to the console. The $page syntax is how
-   * we access store values. See the "Stores" examples for more on this.
+   * Whenever the page object changes, we will log the pathname to the console.
    *
    * We're also using this value down below for a more useful purpose - to set which link is "active".
    */
-  $: console.log($page.url.pathname);
+  $effect(() => {
+    console.log(page.url.pathname);
+  });
 </script>
 
 <!-- This navbar will be rendered on all pages. -->
@@ -39,7 +44,7 @@
 <div class="container">
   <!-- The contents of whichever page we're rendering will be placed here.
 		If that page has its own +layout.svelte defined, that page's layout will be rendered too. -->
-  <slot />
+  {@render children()}
 </div>
 
 <!-- BONUS: The styles below show off Nested CSS - a relatively new and cool feature (to vanilla CSS, not
