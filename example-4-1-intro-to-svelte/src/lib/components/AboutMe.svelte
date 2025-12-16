@@ -3,9 +3,10 @@
    * Welcome to your first Svelte component!
    *
    * Code in this script block runs when the component first loads.
+   * 
+   * The $props rune gives us access to any properties passed into this component.
    */
-  export let name = "Andrew";
-  export let interest;
+  let { name, interest } = $props();
 </script>
 
 <!-- The "HTML" section starts here. We can use a mix of HTML,
@@ -13,7 +14,7 @@
 <h2>About Me</h2>
 
 <!-- The {} can contain any JavaScript expression, which will be evaluated and displayed.
-	In this case, we're displaying the values of the "name" and "interest" variables declared above. -->
+	In this case, we're displaying the values of the "name" and "interest" props above. -->
 <p>My name is {name}, and I like {interest}!</p>
 
 <!-- We can have a style block in a component. If we do, any CSS declared within will only be applied to

@@ -13,6 +13,7 @@
 
   /**
    * This function will be called when the button below is clicked.
+   * 
    * @param event contains info about the button click.
    */
   function onButtonClick(event) {
@@ -40,13 +41,13 @@
 
 <h2>Buttons are cool! Let's click some buttons!</h2>
 <div class="buttonPanel">
-  <!-- This button has a "click" event handler defined, which will call the "onButtonClick"
+  <!-- This button has an "onclick" event handler defined, which will call the "onButtonClick"
 	function defined above. -->
-  <button on:click={onButtonClick}>Click me!</button>
+  <button onclick={onButtonClick}>Click me!</button>
 
-  <!-- This button also has a "click" handler. We can use arrow functions if we like, rather than
+  <!-- This button also has an "onclick" handler. We can use arrow functions if we like, rather than
 	calling functions written above. This will log some info to the browser console. -->
-  <button on:click={(e) => console.log(e)}>Click me too!</button>
+  <button onclick={(e) => console.log(e)}>Click me too!</button>
 
   <!-- Here's another button - this time, as a Svelte component with some extra logic defined :) -->
   <Counter />
