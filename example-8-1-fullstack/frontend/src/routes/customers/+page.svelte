@@ -15,18 +15,17 @@
    * Define a special prop called "data", which will be automatically filled by SvelteKit, with the result
    * of running the load() function defined in +page.js.
    */
-  export let data;
+  let { data } = $props();
 
   /**
    * When we want to save a customer, send a PATCH request to /api/customers/:id,
    * with the update information in the request body.
    *
    * If the patch fails, display a message alerting us of that fact.
+   *
+   * @param customer The customer to save.
    */
-  async function handleSaveCustomer(e) {
-    const customer = e.detail;
-    // console.log(customer);
-
+  async function handleSaveCustomer(customer) {
     /**
      * Demonstrates use of fetch() to send non-GET requests.
      * The fetch function can take a second argument, as shown here. The second argument is an object with
@@ -55,11 +54,10 @@
    *
    * If the delete succeeds, reload the page data so that the deleted customer will be removed
    * from the table.
+   *
+   * @param customer the customer to delete.
    */
-  async function handleDeleteCustomer(e) {
-    const customer = e.detail;
-    // console.log(customer);
-
+  async function handleDeleteCustomer(customer) {
     const response = await fetch(`${CUSTOMERS_URL}/${customer.id}`, {
       method: "DELETE"
     });
@@ -81,11 +79,10 @@
    *
    * If the post fails, display a message alerting us of that fact. If it succeeds (i.e.
    * returns a 201 Created response), instead reload the page data.
+   *
+   * @param customer The customer to add.
    */
-  async function handleAddCustomer(e) {
-    const customer = e.detail;
-    // console.log(customer);
-
+  async function handleAddCustomer(customer) {
     const response = await fetch(CUSTOMERS_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -100,15 +97,19 @@
   }
 </script>
 
+<svelte:head>
+  <title>Customers</title>
+</svelte:head>
+
 <h1>Customers</h1>
 
 <!-- Display customer data in a table component. -->
 <CustomerTable
   customers={data.customers}
-  on:customerSaved={handleSaveCustomer}
-  on:customerDeleted={handleDeleteCustomer}
+  onCustomerSaved={handleSaveCustomer}
+  onCustomerDeleted={handleDeleteCustomer}
 />
 
 <h2>New customer</h2>
 
-<NewCustomerForm on:submit={handleAddCustomer} />
+<NewCustomerForm onSubmit={handleAddCustomer} />

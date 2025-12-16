@@ -15,7 +15,7 @@
   }
 </script>
 
-<form onssubmit={handleSubmit}>
+<form onsubmit={handleSubmit}>
   <label for="firstName">First name:</label>
   <input type="text" bind:value={firstName} name="firstName" required />
   <label for="lastName">Last name:</label>
