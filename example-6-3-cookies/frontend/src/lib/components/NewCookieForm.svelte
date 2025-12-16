@@ -2,20 +2,22 @@
     On submitting, this will POST to our API. The cookie will be created on the server and returned to the client in its Set-Cookie header. This is
     achieved by calling res.cookie() in our node.js / Express app. Once returned, we will refresh the page. -->
 <script>
-  import { createEventDispatcher } from "svelte";
   import { PUBLIC_API_BASE_URL } from "$env/static/public";
   const COOKIE_URL = `${PUBLIC_API_BASE_URL}/cookies`;
-  const dispatch = createEventDispatcher();
 
-  let newCookieName = "";
-  let newCookieValue = "";
-  let newCookieHttpOnly = false;
+  let { onCookieAdded } = $props();
+
+  let newCookieName = $state("");
+  let newCookieValue = $state("");
+  let newCookieHttpOnly = $state(false);
 
   /**
    * Sends the new cookie data to the server. The server will create the cookie and return it in the "Set-Cookie" header,
    * where it will be added to the browser.
    */
-  async function handleNewCookie() {
+  async function handleNewCookie(e) {
+    e.preventDefault();
+
     const newCookieData = {
       name: newCookieName,
       value: newCookieValue,
@@ -36,7 +38,7 @@
       newCookieValue = "";
       newCookieHttpOnly = false;
 
-      dispatch("cookieAdded");
+      onCookieAdded?.();
     }
 
     // Otherwise, display alert message
@@ -46,7 +48,7 @@
   }
 </script>
 
-<form on:submit|preventDefault={handleNewCookie}>
+<form onsubmit={handleNewCookie}>
   <label for="name">Name:</label>
   <input type="text" name="name" bind:value={newCookieName} required />
   <label for="value">Value:</label>
