@@ -1,21 +1,18 @@
 <script>
-  import { createEventDispatcher } from "svelte";
+  let { customer, onCustomerSaved, onCustomerDeleted } = $props();
 
-  export let customer;
+  // Whether we are in edit mode or not.
+  let isEditing = $state(false);
 
-  // Create a copy of the customer which we can randomly edit
-  let displayedCustomer = { ...customer };
-
-  const dispatch = createEventDispatcher();
-
-  let isEditing = false;
+  // Create a copy of the customer that we can edit.
+  let displayedCustomer = $derived({ ...customer });
 
   /**
    * Raises a "customerSaved" event, supplying the edited customer.
    */
   function handleSave() {
     isEditing = false;
-    dispatch("customerSaved", displayedCustomer);
+    onCustomerSaved?.(displayedCustomer);
   }
 
   /**
@@ -23,15 +20,16 @@
    */
   function handleDelete() {
     isEditing = false;
-    dispatch("customerDeleted", customer);
+    onCustomerDeleted?.(customer);
   }
 
   /**
-   * Cancels any edit operation and resets the data
+   * Cancels any edit operation and reverts the displayed customer
+   * to the original customer data.
    */
   function handleCancel() {
-    displayedCustomer = { ...customer };
     isEditing = false;
+    displayedCustomer = { ...customer };
   }
 </script>
 
@@ -42,9 +40,13 @@
     <!-- Use contenteditable=true to make a cell editable. Works with Svelte bindings to the textContent prop.
       NOTE: We MUST hardcode contenteditable=true, we can't make it dynamic e.g. contenteditable={isEditable}. This
       won't work. Hence why we are using an {#if} block to render two different sets of td's. -->
-    <td contenteditable="true" bind:textContent={displayedCustomer.firstName} />
-    <td contenteditable="true" bind:textContent={displayedCustomer.lastName} />
-    <td contenteditable="true" bind:textContent={displayedCustomer.email} />
+
+    <!-- svelte-ignore binding_property_non_reactive -->
+    <td contenteditable="true" bind:textContent={displayedCustomer.firstName}></td>
+    <!-- svelte-ignore binding_property_non_reactive -->
+    <td contenteditable="true" bind:textContent={displayedCustomer.lastName}></td>
+    <!-- svelte-ignore binding_property_non_reactive -->
+    <td contenteditable="true" bind:textContent={displayedCustomer.email}></td>
   {:else}
     <td>{displayedCustomer.firstName}</td>
     <td>{displayedCustomer.lastName}</td>
@@ -54,10 +56,10 @@
   <!-- Control panel (edit / save / cancel / delete buttons) -->
   <td>
     <div class="control-panel">
-      <button disabled={isEditing} on:click={() => (isEditing = true)}>Edit</button>
-      <button disabled={!isEditing} on:click={handleSave}>Save</button>
-      <button disabled={!isEditing} on:click={handleCancel}>Cancel</button>
-      <button on:click={handleDelete}>Delete</button>
+      <button disabled={isEditing} onclick={() => (isEditing = true)}>Edit</button>
+      <button disabled={!isEditing} onclick={handleSave}>Save</button>
+      <button disabled={!isEditing} onclick={handleCancel}>Cancel</button>
+      <button onclick={handleDelete}>Delete</button>
     </div>
   </td>
 </tr>
