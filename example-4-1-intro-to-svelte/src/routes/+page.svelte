@@ -8,12 +8,14 @@
   import AboutMe from "$lib/components/AboutMe.svelte";
   import Counter from "$lib/components/Counter.svelte";
   import CounterSquared from "$lib/components/CounterSquared.svelte";
+  import CounterContainer from "$lib/components/CounterContainer.svelte";
   import ShoppingList from "$lib/components/ShoppingList.svelte";
   import StaffList from "$lib/components/StaffList.svelte";
+  import TemperatureDisplay from "$lib/components/TemperatureDisplay.svelte";
 
   /**
    * This function will be called when the button below is clicked.
-   * 
+   *
    * @param event contains info about the button click.
    */
   function onButtonClick(event) {
@@ -40,7 +42,7 @@
 <AboutMe name="Andrew" interest="Pokemon" />
 
 <h2>Buttons are cool! Let's click some buttons!</h2>
-<div class="buttonPanel">
+<div class="button-panel">
   <!-- This button has an "onclick" event handler defined, which will call the "onButtonClick"
 	function defined above. -->
   <button onclick={onButtonClick}>Click me!</button>
@@ -52,7 +54,14 @@
   <!-- Here's another button - this time, as a Svelte component with some extra logic defined :) -->
   <Counter />
 
+  <!-- Shows off $derived -->
   <CounterSquared />
+
+  <!-- Shows off reactive properties (and their gotchas) -->
+  <div>
+    <p>Reactive props example:</p>
+    <CounterContainer />
+  </div>
 </div>
 
 <!-- A shopping list with some stuff inside -->
@@ -64,13 +73,26 @@
 <!-- A staff list, which shows keyed #each block. -->
 <StaffList allStaff={gradSchoolStaff} />
 
+<!-- Display different temperature messages based on the current temperature -->
+<div class="temp-panel">
+  <TemperatureDisplay temperature={15} />
+  <TemperatureDisplay temperature={30} />
+  <TemperatureDisplay temperature={45} />
+</div>
+
 <!-- An "internal" style. CSS defined here will only apply to this component. -->
 <style>
-  .buttonPanel {
+  .button-panel {
     display: flex;
     flex-direction: column;
     width: 300px;
     /* margin: 0 auto; */
+    gap: 10px;
+  }
+
+  .temp-panel {
+    display: flex;
+    flex-direction: column;
     gap: 10px;
   }
 </style>

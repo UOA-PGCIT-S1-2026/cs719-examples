@@ -13,6 +13,14 @@
    * automatically update to reflect the new value.
    */
   let squared = $derived(count * count);
+
+  /**
+   * The $effect rune lets us run side effects in response to changes. The arrow
+   * function we provide will be executed whenever any reactive values it change.
+   */
+  $effect(() => {
+    console.log(`The count is now: ${count}, and its square is: ${squared}`);
+  });
 </script>
 
 <!-- The button displays the "squared" value above, and increments "count" when clicked. -->

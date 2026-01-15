@@ -2,6 +2,7 @@
   import SimpleCalculator from "$lib/components/SimpleCalculator.svelte";
   import NumberPad from "$lib/components/NumberPad.svelte";
   import SignupForm from "$lib/components/SignupForm.svelte";
+  import BoundInput from "$lib/components/BoundInput.svelte";
 
   // This value will be set by the NumberPad below.
   let numberPadValue = $state(0);
@@ -13,6 +14,9 @@
 <h1>More advanced Svelte concepts</h1>
 
 <h2>Component demos go here</h2>
+
+<h3>Bound input (shows off binding to a simple input element)</h3>
+<BoundInput />
 
 <h3>Simple calculator (shows off binding)</h3>
 <SimpleCalculator />

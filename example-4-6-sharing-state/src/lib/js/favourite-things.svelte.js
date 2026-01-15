@@ -1,13 +1,12 @@
 import { v4 as uuid } from "uuid";
-import { writable } from "svelte/store";
 
 const INITIAL_THINGS = [
-  { id: uuid(), description: "Finding matching socks on the first try" },
-  { id: uuid(), description: "Accidentally adulting successfully" },
-  { id: uuid(), description: "When the Wi-Fi connects instantly" },
-  { id: uuid(), description: "Eating pizza without dropping any toppings" },
-  { id: uuid(), description: "Remembering why you walked into a room" },
-  { id: uuid(), description: "Winning an argument with yourself in the shower" }
+  { id: uuid(), description: "Dragons" },
+  { id: uuid(), description: "Lilo & Stitch (NOT the live action one)" },
+  { id: uuid(), description: "Pokemon" },
+  { id: uuid(), description: "Games with friends" },
+  { id: uuid(), description: "Huge greasy hamburgers" },
+  { id: uuid(), description: "Sunsets on the beach" }
 ];
 
 /**
