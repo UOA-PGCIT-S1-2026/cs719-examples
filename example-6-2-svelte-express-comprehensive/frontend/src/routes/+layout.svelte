@@ -1,8 +1,10 @@
 <script>
   import "$lib/css/app.css";
+  import { page } from "$app/state";
 
-  import { page } from "$app/stores";
-  $: path = $page.url.pathname;
+  let { children } = $props();
+
+  let path = $derived(page.url.pathname);
 </script>
 
 <nav>
@@ -13,7 +15,7 @@
 </nav>
 
 <div class="container">
-  <slot />
+  {@render children()}
 </div>
 
 <style>

@@ -1,16 +1,19 @@
 <script>
   import { PUBLIC_API_BASE_URL, PUBLIC_SERVER_URL } from "$env/static/public";
 
-  let filesToUpload;
-  let messageToSend;
+  let filesToUpload = $state(null);
+  let messageToSend = $state("");
 
-  let serverResponse = null;
+  let serverResponse = $state(null);
 
   /**
-   * Handles form submission. Packages up the fi
+   * Handles form submission. Packages up the files and message into a FormData object and sends it to the server.
+   *
    * @param {SubmitEvent & { currentTarget: EventTarget & HTMLFormElement; } e the form submit event
    */
   async function handleSubmit(e) {
+    e.preventDefault();
+
     // Create a FormData object to send, rather than sending JSON as usual.
     const formData = new FormData();
     formData.append("message", messageToSend);
@@ -37,7 +40,7 @@
 
 <!-- A form -->
 <h2>A file upload form</h2>
-<form on:submit|preventDefault={handleSubmit}>
+<form onsubmit={handleSubmit}>
   <label for="imageFile">File to upload:</label>
   <input
     type="file"

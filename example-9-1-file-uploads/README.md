@@ -18,8 +18,8 @@ In the rest of this function, we can see several useful properties of `req.file`
 
 On the frontend, we can see an example of sending data - including a text message and a file upload - to the API route above.
 
-In `+page.svelte` line 40, we have an HTML form that includes an `<input type="file">`, allowing the user to specify a file to upload. The upload element is restricted to PNG and JPEG images. The form also has a simple text input, allowing the user to send a message along with the image (just to show how we can send multiple types of data like this).
+In `+page.svelte` line 43, we have an HTML form that includes an `<input type="file">`, allowing the user to specify a file to upload. The upload element is restricted to PNG and JPEG images. The form also has a simple text input, allowing the user to send a message along with the image (just to show how we can send multiple types of data like this).
 
-On line 13, we're handling the form submission. On line 15, we're creating a new `FormData` object, and adding both the text message and the file upload to it. Notice that we're naming these `message` and `image-file`. These names are how we must refer to them on the server-side.
+On line 14, we're handling the form submission. On line 18, we're creating a new `FormData` object, and adding both the text message and the file upload to it. Notice that we're naming these `message` and `image-file`. These names are how we must refer to them on the server-side.
 
-On line 22, we're making a `POST` request to our API route. We can send the `FormData` object directly in the request body, and it will be handled by multer on the backend.
+On line 25, we're making a `POST` request to our API route. We can send the `FormData` object directly in the request body, and it will be handled by multer on the backend.

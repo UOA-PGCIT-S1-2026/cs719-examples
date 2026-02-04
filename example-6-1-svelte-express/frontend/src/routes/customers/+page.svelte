@@ -5,7 +5,7 @@
    * Define a special prop called "data", which will be automatically filled by SvelteKit, with the result
    * of running the load() function defined in +page.js.
    */
-  export let data;
+  let { data } = $props();
 </script>
 
 <h1>Customers</h1>

@@ -2,17 +2,19 @@
   /**
    * We will display this value as part of the button's text below.
    *
-   * When this value changes, Svelte will automatically take care of re-rendering the button!
-   * This is known as a Reactive value, or Reactive state.
+   * By using the $state function, we make "count" a reactive variable - meaning that
+   * whenever its value changes, the UI will automatically update to reflect the new value.
+   * 
+   * The Svelte functions starting with $ are called "runes" - you'll see more of them later on!
    *
    * This is one of the main benefits of a framework like Svelte - it means we don't have to have
    * tonnes of messy code to update the UI in response to state changes - that part is handled for us :)
    */
-  let count = 0;
+  let count = $state(0);
 </script>
 
 <!-- The button displays the "count" value above, and increments it when clicked. -->
-<button on:click={() => count++}>The count is: {count}</button>
+<button onclick={() => count++}>The count is: {count}</button>
 
 <!-- Here's some random CSS. It will only apply to this component. -->
 <style>

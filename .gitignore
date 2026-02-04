@@ -1,4 +1,5 @@
 temp
-.vscode/
+.vscode/*
+!.vscode/mcp.json
 .DS_Store/
 .DS_Store

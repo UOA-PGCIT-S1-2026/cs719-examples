@@ -1,7 +1,10 @@
 <script>
-  let a = 0;
-  let b = 0;
-  $: sum = a + b;
+  // Reactive (stateful) variables for the two numbers
+  let a = $state(0);
+  let b = $state(0);
+
+  // A derived value which automatically recalculates when a or b change
+  let sum = $derived(a + b);
 </script>
 
 <!-- The two inputs below have their values bound to the variables a and b defined above.

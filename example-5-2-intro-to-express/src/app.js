@@ -3,11 +3,10 @@
  */
 
 /**
- * These two lines allow us to read environment variables from .env files. This way we can configure
+ * This allows us to read environment variables from .env files. This way we can configure
  * our PORT without editing our JavaScript code. This is good practice.
  */
-import dotenv from "dotenv";
-dotenv.config();
+import "dotenv/config";
 
 // Imports which we will use
 import express from "express";

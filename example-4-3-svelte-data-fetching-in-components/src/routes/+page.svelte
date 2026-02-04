@@ -1,9 +1,10 @@
 <script>
+  // The onMount function from Svelte allows us to run code when the component first loads.
   import { onMount } from "svelte";
   import PersonFriends from "$lib/components/PersonFriends.svelte";
 
-  let people = [];
-  let currentPerson = null;
+  let people = $state([]);
+  let currentPerson = $state(null);
 
   /**
    * Asynchronously fetch a list of all people from trex-sandwich.
@@ -16,7 +17,7 @@
   }
 
   // Run the above function once, when this component first loads.
-  onMount(fetchPeople);
+  onMount(() => fetchPeople());
 </script>
 
 <h1>Svelte data fetching example</h1>
@@ -27,7 +28,7 @@
     <!-- Display a list of all people loaded from trex-sandwich. -->
     {#each people as person (person.id)}
       <!-- For each one, display a button. When clicked, set the currentPerson to that person. -->
-      <button class="person" on:click={() => (currentPerson = person)}>
+      <button class="person" onclick={() => (currentPerson = person)}>
         <h3>{person.firstName} {person.lastName}</h3>
         <p>{person.info}</p>
       </button>
@@ -50,27 +51,36 @@
     gap: 2rem;
 
     & > div {
-      border: 1px dashed lightgray;
-      padding: 0.5rem;
+      border: 3px solid #ffcb05;
+      background-color: #fff;
+      border-radius: 12px;
+      padding: 1rem;
       display: flex;
       flex-direction: column;
       gap: 1rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     }
   }
 
   .person {
     cursor: pointer;
     width: 100%;
-    border: 0;
+    border: 2px solid #cc0000;
+    border-radius: 8px;
     margin: 0;
-    padding: 0.2rem;
+    padding: 0.5rem;
+    background-color: #fff;
+    transition: all 0.2s ease;
 
     &:nth-child(odd) {
-      background-color: rgb(182, 212, 238);
+      background-color: #f8f8f8;
     }
 
     &:hover {
-      background-color: rgb(138, 161, 180);
+      background-color: #ffcb05;
+      border-color: #3b4cca;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
     }
   }
 </style>

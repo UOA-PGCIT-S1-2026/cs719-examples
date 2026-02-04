@@ -1,6 +1,5 @@
 // Configure environment variables
-import dotenv from "dotenv";
-dotenv.config();
+import "dotenv/config";
 
 import express from "express";
 import cors from "cors";
@@ -29,5 +28,5 @@ app.use("/", routes);
 
 // Start the server running.
 app.listen(PORT, () => {
-  console.log(`PGCIT Final Project server listening on port ${PORT}`);
+  console.log(`PGCIT server listening on port ${PORT}`);
 });

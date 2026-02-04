@@ -10,9 +10,9 @@ The following important concepts can be seen here:
 
   To run the app, first install dependencides in both folders. Then, `npm run dev` in both folders (probably run the backend first, since the frontend assumes the backend will be running already). Then, navigating to the "Customers" page in the frontend will show a table of customer data, loaded from the backend.
 
-  I recommend having two separate VS Code windows open - one each for the frontend and backend - though this is not a hard requirement.
+  We recommend having two separate VS Code windows open - one each for the frontend and backend - though this is not an absolute requirement.
 
-- **Client-side environment variables**: Just as we can use environment variables from a `.env` file in our node.js / Express backend (see previous Express examples), we can also do this in our frontend. We can see a `.env` file defined in the `frontend` folder, with a single variable defined - `PUBLIC_API_BASE_URL` - which points to the URL of our backend when it is running. It is good practice to put this info in an environment variable, so that if we ever need to change the location of the backend (for example, if we want to run them on different machines), we will be able to easily do this simply by changing this config value.
+- **Client-side environment variables**: Just as we can use environment variables from a `.env` file in our node.js / Express backend (see previous Express examples), we can also do this in our frontend. We can see an `.env` file defined in the `frontend` folder, with a single variable defined - `PUBLIC_API_BASE_URL` - which points to the URL of our backend when it is running. It is good practice to put this info in an environment variable, so that if we ever need to change the location of the backend (for example, if we want to run them on different machines), we will be able to easily do this simply by changing this config value.
 
   **Note:** The way we access environment variables in SvelteKit is much different than how we did it in our backend. We don't directly use `process.env` at all, nor do we need to configure `dotenv`. Instead, we can simply `import` our environment variables. An example can be seen in `frontend/src/routes/customers/+page.js` line 7.
 

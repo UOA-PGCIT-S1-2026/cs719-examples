@@ -13,14 +13,14 @@ name=Andrew;likes=Pokemon;cs719=awesome
 It's useful to be able to parse this string to get the data for individual cookies. We have written a function which does this, which you can find in the frontend's [`src/lib/js/cookie-util.js`](./frontend/src/lib/js/cookie-util.js) file, called `parseDocumentCookies()`. If `document.cookie` returned the above string, then the result of that function would be:
 
 ```js
-{
+const cookies = {
   name: "Andrew",
   likes: "Pokemon",
-  cs719: "awesome"
-}
+  cs719: "awesome",
+};
 ```
 
-The function also handles more complex cases, where the cookie value is a JSON string, by using `JSON.parse()`. Feel free to examine the function, and copy it _(citing the source!!!)_ into your own apps.
+The function also handles more complex cases, where the cookie value is a JSON string, by using `JSON.parse()`. Feel free to examine the function, and copy it **_(citing the source!!!)_** into your own apps.
 
 You can see an example where it's used in `+page.svelte`, line 16, then we're displaying all the cookie data on line 53.
 
@@ -51,7 +51,7 @@ When dealing with cookies, the default behaviour of fetch requests and CORS hand
 When the browser sends a normal request to the server (e.g. when you refresh the page or first navigate to the page), it will send all cookies associate with that page to the server. However, the browser will not usually send cookies when making `fetch()` requests. In order to make the browser send cookies with `fetch()` requests (and also to make the browser add any incoming cookies from the server), we need to specify `credentials: "include"` as a config option. We can see examples of this in two places in the example (both on the frontend):
 
 - `routes/+page.js` line 9
-- `lib/components/NewCookieForm.svelte` line 26
+- `lib/components/NewCookieForm.svelte` line 28
 
 However, when including credentials in our `fetch` requests, we need to add additional config to our server as well.
 

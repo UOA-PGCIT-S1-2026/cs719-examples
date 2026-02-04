@@ -1,15 +1,27 @@
 <script>
-  let count = 0;
+  /**
+   * Keeps track of the current count value. Using the $state rune
+   * makes this a reactive variable - whenever its value changes,
+   * the UI will automatically update to reflect the new value.
+   */
+  let count = $state(0);
 
   /**
-   * This is a reactive statement. It will run after all the other code in the <script>
-   * block, then again when any of the values it "depends" on change. A reactive statement
-   * "depends on" another value if and only if that value appears somewhere to the right
-   * of the equals sign. In this case, "squared" depends on "count", so the value of "squared"
-   * will be automatically updated whenever the value of "count" changes.
+   * The $derived rune allows us to create a value that is automatically
+   * kept in sync with other reactive values. Here, "squared" will always be
+   * equal to "count" squared - whenever "count" changes, "squared" will
+   * automatically update to reflect the new value.
    */
-  $: squared = count * count;
+  let squared = $derived(count * count);
+
+  /**
+   * The $effect rune lets us run side effects in response to changes. The arrow
+   * function we provide will be executed whenever any reactive values it change.
+   */
+  $effect(() => {
+    console.log(`The count is now: ${count}, and its square is: ${squared}`);
+  });
 </script>
 
 <!-- The button displays the "squared" value above, and increments "count" when clicked. -->
-<button on:click={() => count++}>The count SQUARED!!! is: {squared}</button>
+<button onclick={() => count++}>The count SQUARED!!! is: {squared}</button>

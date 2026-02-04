@@ -6,13 +6,15 @@ In this project, you can see the following:
 
 - **Basic Svelte components**: This project contains several simple Sevelte components. An example is [`AboutMe`](./src/lib/components/AboutMe.svelte). You can see how the component is imported and used within [`+page.svelte`](./src/routes/+page.svelte).
 
-- **Exports & props**: Several components, including `AboutMe` (see above) can be configured with information supplied by parent components - similarly to how you can configure various HTML elements using attributes.
+- **Runes**: Runes are special functions in Svelte 5 that start with a dollar sign (like `$state()`, `$derived()`, and `$props()`). They give your components superpowers by letting you create reactive state (data that updates the UI automatically when it changes), compute derived values, and receive data from parent components. Think of them as Svelte's built-in magic words for making your app interactive and dynamic.
 
-- **Event handling**: There are several buttons in the app which do things when clicked. Look at these to see the syntax for event handling in Svelte, using the `on:` directive. Basic examples can be seen in `+page.svelte`, lines 36 and 40.
+- **Props**: Several components, including `AboutMe` (see above) can be configured with information supplied by parent components, similarly to how you can configure various HTML elements using attributes. These values are known as _properties_, or "props", and are obtained within the component itself using the `$props()` rune.
 
-- **Reactivity**: The [`Counter`](./src/lib/components/Counter.svelte) component contains a button which, when clicked, will increment a value. As you can see, we don't need to write any special code in this case, to get the UI to update itself properly when the value changes. This is known as _reactivity_.
+- **Event handling**: There are several buttons in the app which do things when clicked. This is handled using the `onclick` event property - very similar to one of the ways we handle events in "vanilla" HTML and JavaScript. Basic examples can be seen in `+page.svelte`, lines 46 and 50.
 
-  The [`CounterSquared`](./src/lib/components/CounterSquared.svelte) component shows how we can use _reactive statements_ - code which can automatically be re-run when certain values change.
+- **Reactivity**: The [`Counter`](./src/lib/components/Counter.svelte) component contains a button which, when clicked, will increment a value. To do this, we declare the `count` variable using Svelte's `$state()` rune, supplying an initial value. now, whenever `count` changes, the UI will automatically update to reflect those changes! This is known as _reactivity_.
+
+  The [`CounterSquared`](./src/lib/components/CounterSquared.svelte) component shows how we can use Svelte's `$derived()` rune to create computed values. When you pass reactive values (like those created with `$state()`) into `$derived()`, Svelte automatically recalculates the derived value whenever its dependencies change. In this example, the `squared` value is automatically updated whenever the `count` changes, without you having to manually recalculate it.
 
 - **Styling**: We can see examples of both global and local styling in this app.
 

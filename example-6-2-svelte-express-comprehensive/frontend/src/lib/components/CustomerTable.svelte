@@ -1,7 +1,7 @@
 <script>
   import CustomerRow from "./CustomerRow.svelte";
 
-  export let customers;
+  let { customers = [], onCustomerSaved, onCustomerDeleted } = $props();
 </script>
 
 <table>
@@ -11,14 +11,14 @@
       <th>First name</th>
       <th>Last name</th>
       <th>Email address</th>
-      <th />
+      <th></th>
     </tr>
   </thead>
   <tbody>
     {#each customers as customer (customer.id)}
       <!-- We can forward events to the parent by naming them here without actually handling them!
         You learn something new every day 😅 -->
-      <CustomerRow {customer} on:customerDeleted on:customerSaved />
+      <CustomerRow {customer} {onCustomerSaved} {onCustomerDeleted} />
     {/each}
   </tbody>
 </table>

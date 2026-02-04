@@ -1,12 +1,22 @@
 <script>
-  let username = "";
-  let password = "";
-  let favouritePokemon = "charmander";
-  let bio = "";
-  let likesPie = true;
-  let favouriteCarBrands = "mg,bmw";
+  // Stateful (reactive) variables for each of our form fields.
+  let username = $state("");
+  let password = $state("");
+  let favouritePokemon = $state("charmander");
+  let bio = $state("");
+  let likesPie = $state(true);
+  let favouriteCarBrands = $state("mg,bmw");
 
+  /**
+   * Handle the form submission.
+   * 
+   * @param e The submit event object.
+   */
   function handleSubmit(e) {
+    // This line prevents the default form submission behavior (page reload).
+    e.preventDefault();
+
+    // For demonstration purposes, we'll just log the form values to the console.
     alert("Form values logged to console.");
     console.log(`Username: ${username}`);
     console.log(`Password: ${password}`);
@@ -18,11 +28,10 @@
 </script>
 
 <div>
-  <!-- Using the |preventDefault option will have the same effect as calling
-        e.preventDefault() at the top of our submit function. This is a cleaner
-        way of doing this in Svelte. -->
-  <form on:submit|preventDefault={handleSubmit}>
+  <form onsubmit={handleSubmit}>
     <label for="username">Username:</label>
+    <!-- We can bind to the "value" property of a textbox using bind:value. This way, whenever
+      the textbox's value changes, our "username" field will also be updated, and vice versa. -->
     <input type="text" name="username" bind:value={username} />
 
     <label for="password">Password:</label>
@@ -38,14 +47,8 @@
 
     <!-- Text areas can have their "value" bound too. -->
     <label class="two-col" for="bio">My bio:</label>
-    <textarea
-      class="two-col"
-      aria-multiline="true"
-      rows="5"
-      cols="50"
-      bind:value={bio}
-      name="bio"
-    />
+    <textarea class="two-col" aria-multiline="true" rows="5" cols="50" bind:value={bio} name="bio"
+    ></textarea>
 
     <label class="two-col">
       <!-- We can bind to the "checked" property of a checkbox (it's a boolean). -->

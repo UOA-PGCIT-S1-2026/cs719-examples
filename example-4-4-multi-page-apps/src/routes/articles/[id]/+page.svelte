@@ -1,18 +1,17 @@
 <script>
   import { articles } from "$lib/js/articles.js";
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
 
   /**
    * page.params contains all the route parameters. We're getting the "id" param here,
    * and using it to find the article with the matching id.
    */
-  $: article = articles.find((a) => a.id == $page.params.id);
-  $: pageTitle = article ? article.title : "Not found";
+  let article = $derived(articles.find((a) => a.id == page.params.id));
+  let pageTitle = $derived(article ? article.title : "Not found");
 </script>
 
 <svelte:head>
-  <!-- {#if article}<title>{article.title}</title>{/if} -->
-   <title>{pageTitle}</title>
+  <title>{pageTitle}</title>
 </svelte:head>
 
 {#if article}
@@ -24,5 +23,5 @@
   <p>{@html article.content}</p>
 {:else}
   <!-- Fallback if we try to browse to an article with a nonexistant id. -->
-  <p>No article found with id = {$page.params.id}!</p>
+  <p>No article found with id = {page.params.id}!</p>
 {/if}

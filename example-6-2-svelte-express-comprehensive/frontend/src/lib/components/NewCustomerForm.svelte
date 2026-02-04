@@ -1,17 +1,21 @@
 <script>
-  import { createEventDispatcher } from "svelte";
-  const dispatch = createEventDispatcher();
+  // onSubmit prop to handle the form submission
+  let { onSubmit } = $props();
 
-  let firstName = "";
-  let lastName = "";
-  let email = "";
+  let firstName = $state("");
+  let lastName = $state("");
+  let email = $state("");
 
-  function handleSubmit() {
-    dispatch("submit", { firstName, lastName, email });
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    // This syntax ?.() will call the given function if it is defined, or do nothing if it is not defined.
+    // This prevents errors if no onSubmit prop is provided.
+    onSubmit?.({ firstName, lastName, email });
   }
 </script>
 
-<form on:submit|preventDefault={handleSubmit}>
+<form onsubmit={handleSubmit}>
   <label for="firstName">First name:</label>
   <input type="text" bind:value={firstName} name="firstName" required />
   <label for="lastName">Last name:</label>

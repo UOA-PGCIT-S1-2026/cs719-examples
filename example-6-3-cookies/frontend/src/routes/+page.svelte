@@ -5,7 +5,7 @@
   import { PUBLIC_API_BASE_URL } from "$env/static/public";
   const COOKIE_URL = `${PUBLIC_API_BASE_URL}/cookies`;
 
-  export let data;
+  let { data } = $props();
 
   /**
    * Call the parseDocumentCookies() function to directly retrieve all cookies on the browser from the document.cookie object, without
@@ -13,16 +13,16 @@
    *
    * Note; This will NOT retrieve any cookies marked as HTTP-only, for security purposes.
    */
-  let browserCookies = parseDocumentCookies();
-  $: browserCookieNames = Object.keys(browserCookies);
+  let browserCookies = $state(parseDocumentCookies());
+  let browserCookieNames = $derived(Object.keys(browserCookies));
 
   /**
    * data.cookies will contain a list of all cookies sent by the browser to the server (then echoed back in the response). This
    * DOES include the HTTP-only cookies (because the browser does send those to the server even though we can't access them through
    * document.cookie).
    */
-  $: serverCookies = data.cookies;
-  $: serverCookieNames = Object.keys(serverCookies);
+  let serverCookies = $derived(data.cookies);
+  let serverCookieNames = $derived(Object.keys(serverCookies));
 
   /**
    * Refresh the page by causing the page load data to be invalidated, and the document cookies to be reloaded.
@@ -86,7 +86,7 @@
 
 <h2>Create a new cookie</h2>
 <p>Use this form to create a new cookie.</p>
-<NewCookieForm on:cookieAdded={refreshPage} />
+<NewCookieForm onCookieAdded={refreshPage} />
 
 <style>
   .container {

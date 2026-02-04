@@ -1,5 +1,10 @@
 <script>
-  export let allStaff = [];
+  /**
+   * The $props rune allows us to access the properties passed to this component.
+   * Here, we're using destructuring to pull out the "allStaff" property, and providing
+   * a default value of an empty array if no "allStaff" property is provided.
+   */
+  let { allStaff = [] } = $props();
 </script>
 
 <h2>PGCertIT Staff</h2>

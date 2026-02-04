@@ -1,5 +1,10 @@
 <script>
-  export let list = [];
+  /**
+   * The $props rune allows us to access the properties passed to this component.
+   * Here, we're using destructuring to pull out the "list" property, and providing
+   * a default value of an empty array if no "list" property is provided.
+   */
+  let { list = [] } = $props();
 </script>
 
 <h2>My shopping list</h2>

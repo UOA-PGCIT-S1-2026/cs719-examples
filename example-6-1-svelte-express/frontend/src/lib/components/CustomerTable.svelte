@@ -1,7 +1,7 @@
 <script>
   import CustomerRow from "./CustomerRow.svelte";
 
-  export let customers;
+  let { customers = [] } = $props();
 </script>
 
 <table>
